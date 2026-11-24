@@ -93,7 +93,6 @@ int main(int, char*[])
     #endif
 
     bae::Logger::Initialize(gameName, bae::LogVerbosity::All);
-    bae::Logger::Initialize(gameName, bae::LogVerbosity::All);
 
     #if _DEBUG && __has_include(<vld.h>)
     bae::Logger::LogSuccess("VLD is enabled");
