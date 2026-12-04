@@ -1,6 +1,6 @@
 #pragma once
 
-#if WIN32
+#if _WIN32
 #include <Windows.h>
 #include <XInput.h>
 #endif
@@ -46,7 +46,7 @@ namespace Game::States
         static constexpr SDL_Keycode m_KeySelectionLeft         = SDLK_A;
         static constexpr SDL_Keycode m_KeySelectionRight        = SDLK_D;
 
-        #if WIN32
+        #if _WIN32
         static constexpr unsigned int m_ControllerSelectionConfirmation = XINPUT_GAMEPAD_A;
         static constexpr unsigned int m_ControllerSelectionDown         = XINPUT_GAMEPAD_DPAD_DOWN;
         static constexpr unsigned int m_ControllerSelectionUp           = XINPUT_GAMEPAD_DPAD_UP;

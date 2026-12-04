@@ -14,7 +14,7 @@
 
 
 // External libraries includes
-#if WIN32
+#if _WIN32
 #include <Windows.h>
 #endif
 

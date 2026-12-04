@@ -1,6 +1,6 @@
 #include "LevelManager.hpp"
 
-#if WIN32
+#if _WIN32
 #include <Windows.h>
 #include <XInput.h>
 #endif
@@ -926,7 +926,7 @@ void LevelManager::AddControls(bae::GameObject& gameObject, const bool bIsFirstP
     [[maybe_unused]] auto controllerPlacedBombCommand        = std::make_unique<PlaceBombCommand>(gameObject);
     [[maybe_unused]] auto controllerRemoteControlBombCommand = std::make_unique<RemoteControlBombCommand>(gameObject);
 
-    #if WIN32
+    #if _WIN32
     controller->AddControllerCommands(std::move(controllerMoveOnGridLeftCommand), XINPUT_GAMEPAD_DPAD_LEFT,
                                       moveOnGridButtonState);
     controller->AddControllerCommands(std::move(controllerMoveOnGridRightCommand), XINPUT_GAMEPAD_DPAD_RIGHT,

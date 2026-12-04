@@ -49,7 +49,7 @@ void SceneState::AddSelectionConfirmedCommands()
 
     keyboard.AddKeyboardCommands(std::move(selectionConfirmationCommand), m_KeySelectionConfirmation, buttonState);
 
-    #if WIN32
+    #if _WIN32
     const bae::Controller& controller = *bae::InputManager::GetInstance().GetController(0);
 
     selectionConfirmationCommand = std::make_unique<SelectionConfirmedCommand>(*gameObject);
@@ -78,7 +78,7 @@ void SceneState::AddSelectionDownUpCommands()
     keyboard.AddKeyboardCommands(std::move(selectionDownCommand), m_KeySelectionDown, buttonState);
     keyboard.AddKeyboardCommands(std::move(selectionUpCommand), m_KeySelectionUp, buttonState);
 
-    #if WIN32
+    #if _WIN32
     const bae::Controller& controller = *bae::InputManager::GetInstance().GetController(0);
 
     selectionDownCommand = std::make_unique<SelectionDownCommand>(*gameObject);
@@ -109,7 +109,7 @@ void SceneState::AddSelectionLeftRightCommands()
     keyboard.AddKeyboardCommands(std::move(selectionLeftCommand), m_KeySelectionLeft, buttonState);
     keyboard.AddKeyboardCommands(std::move(selectionRightCommand), m_KeySelectionRight, buttonState);
 
-    #if WIN32
+    #if _WIN32
     const bae::Controller& controller = *bae::InputManager::GetInstance().GetController(0);
 
     selectionLeftCommand  = std::make_unique<SelectionLeftCommand>(*gameObject);
