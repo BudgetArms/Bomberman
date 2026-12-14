@@ -9,6 +9,9 @@ on:
       - '**/README.md'
       - '.github/workflows/*'
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: windows-latest

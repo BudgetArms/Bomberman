@@ -35,12 +35,13 @@ jobs:
           version: latest
           actions-cache-folder: emsdk-cache
 
+      - name: Get CMake And Ninja
+        uses: lukka/get-cmake@latest
+
       - name: Verify Emscripten
         run: |
           emcc --version
           cmake --version
-
-      - uses: lukka/get-cmake@latest
 
       - name: Configure (CMake)
         run: |
