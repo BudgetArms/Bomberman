@@ -1,6 +1,5 @@
 cmake_minimum_required(VERSION 4.0.0)
 
-
 project(Bomberman)
 
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -41,8 +40,9 @@ if(UPDATE_SUBMODULES)
         RESULT_VARIABLE GIT_SUBMODULE_RESULT
     )
 
+    # Can be triggered because of unstaged changes
     if(NOT GIT_SUBMODULE_RESULT EQUAL 0)
-        message(FATAL_ERROR "Failed to update the submodules")
+        message(WARNING "Failed to update the submodules")
     endif()
 endif()
 
