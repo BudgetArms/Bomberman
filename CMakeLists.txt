@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 4.0.0)
+cmake_minimum_required(VERSION 4.1)
 
 project(Bomberman)
 
@@ -42,7 +42,7 @@ if(UPDATE_SUBMODULES)
 
     # Can be triggered because of unstaged changes
     if(NOT GIT_SUBMODULE_RESULT EQUAL 0)
-        message(WARNING "Failed to update the submodules")
+        message(WARNING "Warning: failed to update the submodules")
     endif()
 endif()
 
