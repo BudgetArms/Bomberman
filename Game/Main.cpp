@@ -131,8 +131,15 @@ int main(int, char*[])
     bae::Logger::DebugPrintAllColors();
     bae::Logger::DebugPrintAllVerbosity();
 
-    bae::BudgetEngine engine(window);
-    engine.Run(Start);
+    try
+    {
+        bae::BudgetEngine engine(window);
+        engine.Run(Start);
+    }
+    catch(std::exception& e)
+    {
+        bae::Logger::LogFatal(std::format("Error from Engine: {}", e.what()));
+    }
 
 
     #ifdef STEAMWORKS_ENABLED
@@ -192,12 +199,6 @@ void LoadSounds()
             == static_cast<std::size_t>(Game::Sounds::SoundAssets::Count);
     if(!bAreAllSoundLoaded)
     {
-        #ifndef __EMSCRIPTEN__
-        #ifdef NDEBUG
-        bae::Utils::CreateConsole();
-        #endif
-        #endif
-
         bae::Logger::LogFatal("Not All SoundEvents are Loaded");
         std::terminate();
     }
