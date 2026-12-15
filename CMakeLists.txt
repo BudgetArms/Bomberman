@@ -30,6 +30,7 @@ else()
     set(STEAMWORKS_ENABLED OFF)
 endif()
 
+option(ENABLE_ASAN "Build with AddressSanitizer" ON)
 
 set(UPDATE_SUBMODULES ON)
 
@@ -43,6 +44,29 @@ if(UPDATE_SUBMODULES)
     # Can be triggered because of unstaged changes
     if(NOT GIT_SUBMODULE_RESULT EQUAL 0)
         message(WARNING "Warning: failed to update the submodules")
+    endif()
+endif()
+
+# Add AddressSanitizer
+if(ENABLE_ASAN)
+    message(STATUS "AddressSanitizer is Enabled")
+
+    add_library(asan INTERFACE)
+
+    if(MSVC)
+        target_compile_options(asan INTERFACE
+            /fsanitize=address
+        )
+    else()
+        target_compile_options(asan INTERFACE
+            -fsanitize=address
+            -fno-omit-frame-pointer
+            -g
+        )
+
+        target_link_options(asan INTERFACE
+            -fsanitize=address
+        )
     endif()
 endif()
 

@@ -108,6 +108,18 @@ target_include_directories(${ENGINE_NAME} PUBLIC
 target_link_libraries(${PROJECT_NAME} PUBLIC ${ENGINE_NAME})
 
 
+# Link AddressSanitizer
+if(ENABLE_ASAN)
+    target_link_libraries(${PROJECT_NAME} PRIVATE asan)
+
+    # Link Sanitizer
+    if(ENABLE_ASAN)
+        target_link_libraries(${PROJECT_NAME} PRIVATE asan)
+        target_link_libraries(${ENGINE_NAME} PRIVATE asan)
+    endif()
+endif()
+
+
 if(EMSCRIPTEN)
     set_target_properties(${PROJECT_NAME} PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
