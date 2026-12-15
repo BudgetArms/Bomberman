@@ -2,18 +2,20 @@
 
 #include <vector>
 
+#include "Core/EventListener.hpp"
 #include "Core/GameObject.hpp"
+#include "Core/Observer.hpp"
 
 
 namespace Game
 {
-    class BombHandler
+    class BombHandler : public bae::Observer
     {
     public:
         explicit BombHandler(bae::GameObject& owner);
-        virtual ~BombHandler() = default;
+        ~BombHandler() override;
 
-        virtual void UpdateBombs();
+        void Notify(const bae::EventData& eventData, bae::Subject* subject) override;
 
         virtual void TryPlaceBomb();
         virtual void TryActivateBomb();

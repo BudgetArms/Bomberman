@@ -34,8 +34,6 @@ void BombermanAliveState::OnExit()
 
 std::unique_ptr<EntityState> BombermanAliveState::Update()
 {
-    UpdateBombs();
-
     if(m_bIsDying)
     {
         return std::make_unique<BombermanDyingState>(*m_Owner);
@@ -44,8 +42,10 @@ std::unique_ptr<EntityState> BombermanAliveState::Update()
     return nullptr;
 }
 
-void BombermanAliveState::Notify(const bae::EventData& eventData, bae::Subject*)
+void BombermanAliveState::Notify(const bae::EventData& eventData, bae::Subject* subject)
 {
+    BombHandler::Notify(eventData, subject);
+
     if(GetEvent(eventData.Hash) == Events::LifeLost)
     {
         m_bIsDying = true;

@@ -1,5 +1,6 @@
 #include "BombHandler.hpp"
 
+#include "Events.hpp"
 #include "Core/Logger.hpp"
 #include "Core/Scene.hpp"
 
@@ -18,19 +19,38 @@ BombHandler::BombHandler(bae::GameObject& owner) :
 {
 }
 
-void BombHandler::UpdateBombs()
+BombHandler::~BombHandler()
 {
-    if(!m_bIsEnabled)
+    for(const auto* bomb : m_PlacedBombs)
+    {
+        if(!bomb)
+        {
+            continue;
+        }
+
+        if(auto* bombComp = bomb->GetComponent<BombComponent>())
+        {
+            bombComp->RemoveObserver(this);
+        }
+    }
+}
+
+void BombHandler::Notify(const bae::EventData& eventData, bae::Subject* subject)
+{
+    const Events event = GetEvent(eventData.Hash);
+    if(event != Events::BombExplosion)
     {
         return;
     }
 
-    // erase placed bomb is GameObject is invalid,
-    // could use events for this, but time constraint
-    std::erase_if(m_PlacedBombs, [](const bae::GameObject* bombObject)
+    bae::GameObject* placedBomb = subject->GetGameObject();
+    if(!placedBomb)
     {
-        return !bae::GameObject::IsValid(bombObject);
-    });
+        bae::Logger::LogError("Placed Bomb is invalid");
+        return;
+    }
+
+    std::erase(m_PlacedBombs, placedBomb);
 }
 
 void BombHandler::TryPlaceBomb()
@@ -105,6 +125,9 @@ void BombHandler::PlaceBomb()
     bomb->GetComponent<HitboxComponent>()->SetVisibility(false);
 
     bomb->AddComponent<BombComponent>(*bomb, *m_BombHandlerOwner);
+
+    auto* bombComp = bomb->GetComponent<BombComponent>();
+    bombComp->AddObserver(static_cast<BombHandler*>(this));
 
     m_PlacedBombs.push_back(bomb.get());
     scene->Add(std::move(bomb));

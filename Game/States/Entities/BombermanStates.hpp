@@ -8,7 +8,7 @@
 
 namespace Game::States
 {
-    class BombermanAliveState final : public EntityState, public bae::Observer, public BombHandler
+    class BombermanAliveState final : public EntityState, public BombHandler
     {
     public:
         explicit BombermanAliveState(bae::GameObject& owner);
@@ -50,4 +50,3 @@ namespace Game::States
         std::unique_ptr<EntityState> Update() override;
     };
 }
-
