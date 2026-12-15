@@ -11,10 +11,18 @@ set(RESOURCE_FOLDER_NAME "Resources")
 
 message("\nRoot CMakeList")
 
+# Settings
+
+# Submodule
+set(UPDATE_SUBMODULES ON)
 
 # Steamworks
 set(STEAMWORKS_ROOT "${CMAKE_SOURCE_DIR}/3rdParty/steamworks")
 set(STEAMWORKS_ENABLED ON)
+
+# AddressSanitizer
+option(ENABLE_ASAN "Build with AddressSanitizer" OFF)
+
 
 # Enable Console
 if(CMAKE_BUILD_TYPE STREQUAL "Release")
@@ -30,9 +38,6 @@ else()
     set(STEAMWORKS_ENABLED OFF)
 endif()
 
-option(ENABLE_ASAN "Build with AddressSanitizer" ON)
-
-set(UPDATE_SUBMODULES ON)
 
 if(UPDATE_SUBMODULES)
     execute_process(
@@ -48,6 +53,10 @@ if(UPDATE_SUBMODULES)
 endif()
 
 # Add AddressSanitizer
+if(EMSCRIPTEN)
+    SET(ENABLE_ASAN OFF CACHE BOOL "Build with AddressSanitizer" FORCE)
+endif()
+
 if(ENABLE_ASAN)
     message(STATUS "AddressSanitizer is Enabled")
 
