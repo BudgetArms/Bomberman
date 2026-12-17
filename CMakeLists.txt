@@ -21,7 +21,7 @@ set(STEAMWORKS_ROOT "${CMAKE_SOURCE_DIR}/3rdParty/steamworks")
 set(STEAMWORKS_ENABLED ON)
 
 # AddressSanitizer
-option(ENABLE_ASAN "Build with AddressSanitizer" ON)
+option(ENABLE_ASAN "Build with AddressSanitizer" OFF)
 
 
 # Enable Console

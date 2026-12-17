@@ -85,6 +85,7 @@ if(MSVC)
     target_compile_options(${PROJECT_NAME} PRIVATE /W4 /WX)
 else()
     target_compile_options(${PROJECT_NAME} PRIVATE -Wall -Wextra -Wpedantic -Werror)
+    target_link_libraries(${PROJECT_NAME} PRIVATE stdc++exp)
 endif()
 
 
